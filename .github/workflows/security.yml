@@ -30,5 +30,15 @@ jobs:
           scanners: vuln,secret,misconfig
           severity: CRITICAL,HIGH
           ignore-unfixed: true
-          format: table
+          format: json
+          output: trivy-report.json
           exit-code: '0'
+
+      - name: Upload Trivy security report
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: trivy-security-report
+          path: trivy-report.json
+          if-no-files-found: warn
+          retention-days: 7
